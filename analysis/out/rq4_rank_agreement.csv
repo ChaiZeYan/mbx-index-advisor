@@ -1,0 +1,5 @@
+engine,mix,n_candidates,spearman_rho,p,top5_overlap,top3_S,top3_L
+mysql,R95,18,0.6,0.00995,2,"order_items(product_id) | order_items(seller_id, shipping_limit_date) | orders(order_purchase_timestamp)","order_items(product_id) | customers(customer_unique_id) | orders(order_status, order_purchase_timestamp)"
+mysql,R50,18,0.573,0.0148,1,"order_items(product_id) | order_items(seller_id, shipping_limit_date) | orders(order_purchase_timestamp)","order_items(product_id) | customers(customer_unique_id) | orders(order_status, order_purchase_timestamp)"
+mongodb,R95,16,0.8,0.00035,4,"orders(payments.type, payments.installments) | orders(purchase_ts) | orders(items.seller_id)",orders(items.seller_id) | orders(items.category) | orders(purchase_ts)
+mongodb,R50,16,0.791,0.00047,4,"orders(purchase_ts) | orders(payments.type, payments.installments) | orders(items.seller_id)",orders(items.seller_id) | orders(items.category) | orders(purchase_ts)

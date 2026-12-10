@@ -1,0 +1,55 @@
+{
+ "engine": "mysql",
+ "scale": "L",
+ "data_bytes": 1148387328,
+ "build_seconds": 303.9893641471863,
+ "configs": {},
+ "traces": {},
+ "first_scores": {
+  "R95": {
+   "customers(customer_state)": 6.989425502857589e-08,
+   "customers(customer_unique_id)": 2.4567892143478815e-06,
+   "order_items(product_id)": 3.2729276420979e-06,
+   "order_items(seller_id)": 8.286936560652506e-07,
+   "order_items(seller_id, shipping_limit_date)": 8.439612795907838e-07,
+   "order_items(shipping_limit_date)": -3.9119422439838845e-06,
+   "order_payments(payment_installments)": 1.1678765847044626e-07,
+   "order_payments(payment_type)": -4.39726706259808e-06,
+   "order_payments(payment_type, payment_installments)": -2.006848003644818e-06,
+   "order_reviews(review_creation_date)": -2.7853070266490705e-07,
+   "order_reviews(review_score)": -4.565525327840424e-07,
+   "order_reviews(review_score, review_creation_date)": 4.942675557432697e-07,
+   "orders(customer_id)": 8.939139875878029e-07,
+   "orders(customer_id, order_purchase_timestamp)": 8.634634039626904e-07,
+   "orders(order_purchase_timestamp)": 8.986683970203433e-07,
+   "orders(order_status)": -1.9388349923134266e-05,
+   "orders(order_status, order_purchase_timestamp)": 2.3341526375799233e-06,
+   "products(product_category_name)": -8.772430677202638e-06
+  },
+  "R50": {
+   "customers(customer_state)": 2.118713711248094e-08,
+   "customers(customer_unique_id)": 1.3182088849561968e-06,
+   "order_items(product_id)": 1.968568970268023e-06,
+   "order_items(seller_id)": 4.432235968737251e-07,
+   "order_items(seller_id, shipping_limit_date)": 4.521775523461972e-07,
+   "order_items(shipping_limit_date)": -2.2571039762893087e-06,
+   "order_payments(payment_installments)": 5.839382923522313e-08,
+   "order_payments(payment_type)": -2.2062481479016094e-06,
+   "order_payments(payment_type, payment_installments)": -1.0035895591788685e-06,
+   "order_reviews(review_creation_date)": -1.3926535133245352e-07,
+   "order_reviews(review_score)": -2.2999084072233918e-07,
+   "order_reviews(review_score, review_creation_date)": 2.4531236293347246e-07,
+   "orders(customer_id)": 5.321016694115967e-07,
+   "orders(customer_id, order_purchase_timestamp)": 5.112002047007086e-07,
+   "orders(order_purchase_timestamp)": 4.489264787651099e-07,
+   "orders(order_status)": -1.0686027190136658e-05,
+   "orders(order_status, order_purchase_timestamp)": 1.2705175031310758e-06,
+   "products(product_category_name)": -5.263458406321583e-06
+  }
+ },
+ "advisor_seconds": {
+  "R95": 1354.1305739879608,
+  "R50": 0.0008282661437988281
+ },
+ "timings_measured": 47
+}

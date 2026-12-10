@@ -1,0 +1,59 @@
+{
+  "description": "Logical workload: eight reads and three writes, their share of the two mixes, and the access paths of each read in each engine (equality, sort and range attributes). Candidate indexes are derived from the access paths.",
+  "operations": {
+    "Q1": {"kind": "read",  "text": "Order history of one customer, newest first",                  "R95": 0.20, "R50": 0.11},
+    "Q2": {"kind": "read",  "text": "Orders with a given status in a 30-day window",                "R95": 0.20, "R50": 0.11},
+    "Q3": {"kind": "read",  "text": "A seller's items with a shipping deadline in a 60-day window", "R95": 0.15, "R50": 0.08},
+    "Q4": {"kind": "read",  "text": "Revenue per product category for one month",                   "R95": 0.05, "R50": 0.02},
+    "Q5": {"kind": "read",  "text": "Number of late deliveries in one customer state",              "R95": 0.10, "R50": 0.05},
+    "Q6": {"kind": "read",  "text": "Orders paid by one payment type with many instalments",        "R95": 0.10, "R50": 0.05},
+    "Q7": {"kind": "read",  "text": "Top 10 products by items sold in one category",                "R95": 0.05, "R50": 0.03},
+    "Q8": {"kind": "read",  "text": "Low reviews (score <= 2) created in a 30-day window",          "R95": 0.10, "R50": 0.05},
+    "W1": {"kind": "write", "text": "Place a new order (customer, order, 1-3 items, payment)",       "R95": 0.02, "R50": 0.20},
+    "W2": {"kind": "write", "text": "Mark an order as delivered",                                   "R95": 0.02, "R50": 0.20},
+    "W3": {"kind": "write", "text": "Change the score of an order's review",                        "R95": 0.01, "R50": 0.10}
+  },
+  "writes_touch": {
+    "mysql":   {"W1": ["customers", "orders", "order_items", "order_payments"], "W2": ["orders"], "W3": ["order_reviews"]},
+    "mongodb": {"W1": ["customers", "orders"], "W2": ["orders"], "W3": ["orders"]}
+  },
+  "access_paths": {
+    "mysql": {
+      "Q1": [{"table": "customers", "eq": ["customer_unique_id"]},
+             {"table": "orders", "eq": ["customer_id"], "sort": ["order_purchase_timestamp"]}],
+      "Q2": [{"table": "orders", "eq": ["order_status"], "range": ["order_purchase_timestamp"]}],
+      "Q3": [{"table": "order_items", "eq": ["seller_id"], "range": ["shipping_limit_date"]}],
+      "Q4": [{"table": "orders", "range": ["order_purchase_timestamp"]}],
+      "Q5": [{"table": "customers", "eq": ["customer_state"]},
+             {"table": "orders", "eq": ["customer_id"]}],
+      "Q6": [{"table": "order_payments", "eq": ["payment_type"], "range": ["payment_installments"]}],
+      "Q7": [{"table": "products", "eq": ["product_category_name"]},
+             {"table": "order_items", "eq": ["product_id"]}],
+      "Q8": [{"table": "order_reviews", "range": ["review_score", "review_creation_date"]}]
+    },
+    "mongodb": {
+      "Q1": [{"table": "orders", "eq": ["customer.unique_id"], "sort": ["purchase_ts"]}],
+      "Q2": [{"table": "orders", "eq": ["status"], "range": ["purchase_ts"]}],
+      "Q3": [{"table": "orders", "eq": ["items.seller_id"], "range": ["items.shipping_limit_date"]}],
+      "Q4": [{"table": "orders", "range": ["purchase_ts"]}],
+      "Q5": [{"table": "orders", "eq": ["customer.state"]}],
+      "Q6": [{"table": "orders", "eq": ["payments.type"], "range": ["payments.installments"]}],
+      "Q7": [{"table": "orders", "eq": ["items.category"]}],
+      "Q8": [{"table": "orders", "range": ["review.score", "review.creation_date"]}]
+    }
+  },
+  "logical_attribute": {
+    "customer_unique_id": "customer", "customer.unique_id": "customer",
+    "order_purchase_timestamp": "purchase date", "purchase_ts": "purchase date",
+    "order_status": "status", "status": "status",
+    "seller_id": "seller", "items.seller_id": "seller",
+    "shipping_limit_date": "shipping deadline", "items.shipping_limit_date": "shipping deadline",
+    "customer_state": "customer state", "customer.state": "customer state",
+    "payment_type": "payment type", "payments.type": "payment type",
+    "payment_installments": "instalments", "payments.installments": "instalments",
+    "product_category_name": "category", "items.category": "category",
+    "review_score": "review score", "review.score": "review score",
+    "review_creation_date": "review date", "review.creation_date": "review date",
+    "customer_id": "order customer key", "product_id": "item product key"
+  }
+}

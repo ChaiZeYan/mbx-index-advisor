@@ -1,0 +1,5 @@
+engine,scale,data_mb,candidates,build_and_write_s,selection_s,read_timings,row_counts
+mysql,S,111.8,18,127.2,64.9,64,"{""customers"": 99441, ""orders"": 99441, ""order_items"": 112650, ""order_payments"": 103886, ""order_reviews"": 98673, ""products"": 32951, ""sellers"": 3095, ""geolocation"": 1000163, ""product_category_name_translation"": 71}"
+mysql,L,1095.2,18,304.0,1354.1,47,"{""customers"": 994410, ""orders"": 994410, ""order_items"": 1126500, ""order_payments"": 1038860, ""order_reviews"": 986730, ""products"": 329510, ""sellers"": 30950, ""geolocation"": 1000163, ""product_category_name_translation"": 71}"
+mongodb,S,77.0,16,54.9,2068.9,1200,"{""orders"": 99441, ""customers"": 99441, ""products"": 32951, ""sellers"": 3095}"
+mongodb,L,540.8,16,146.7,2366.2,136,"{""orders"": 994410, ""customers"": 994410, ""products"": 329510, ""sellers"": 30950}"

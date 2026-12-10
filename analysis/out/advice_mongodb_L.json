@@ -1,0 +1,51 @@
+{
+ "engine": "mongodb",
+ "scale": "L",
+ "data_bytes": 567095296,
+ "build_seconds": 146.6739203929901,
+ "configs": {},
+ "traces": {},
+ "first_scores": {
+  "R95": {
+   "orders(customer.state)": 1.819615451856706e-05,
+   "orders(customer.unique_id)": 6.106813502005176e-06,
+   "orders(customer.unique_id, purchase_ts)": 4.938193118091124e-06,
+   "orders(items.category)": 2.4069448023504695e-05,
+   "orders(items.seller_id)": 2.7772551404304918e-05,
+   "orders(items.seller_id, items.shipping_limit_date)": 1.2994478237997676e-05,
+   "orders(items.shipping_limit_date)": 1.1946115999437849e-05,
+   "orders(payments.installments)": 1.022484044533202e-05,
+   "orders(payments.type)": 7.842353641067145e-06,
+   "orders(payments.type, payments.installments)": 2.1732263701917786e-05,
+   "orders(purchase_ts)": 2.2882553145860217e-05,
+   "orders(review.creation_date)": 2.1078196160072273e-05,
+   "orders(review.score)": 1.697621027032498e-05,
+   "orders(review.score, review.creation_date)": 1.2332594234986828e-05,
+   "orders(status)": -1.6893660458474145e-05,
+   "orders(status, purchase_ts)": 2.0243857413603586e-05
+  },
+  "R50": {
+   "orders(customer.state)": 9.2631813804256e-06,
+   "orders(customer.unique_id)": 3.349755546752068e-06,
+   "orders(customer.unique_id, purchase_ts)": 2.7116924386522875e-06,
+   "orders(items.category)": 1.3687881904135194e-05,
+   "orders(items.seller_id)": 1.4813165405275002e-05,
+   "orders(items.seller_id, items.shipping_limit_date)": 6.913456335205097e-06,
+   "orders(items.shipping_limit_date)": 6.397546762216425e-06,
+   "orders(payments.installments)": 5.669841546073773e-06,
+   "orders(payments.type)": 4.519284650042439e-06,
+   "orders(payments.type, payments.installments)": 1.1402478221992954e-05,
+   "orders(purchase_ts)": 1.2099647397337447e-05,
+   "orders(review.creation_date)": 1.0875022894830002e-05,
+   "orders(review.score)": 8.783092716796021e-06,
+   "orders(review.score, review.creation_date)": 6.2852205128725145e-06,
+   "orders(status)": -9.399492935454344e-06,
+   "orders(status, purchase_ts)": 1.106969457477583e-05
+  }
+ },
+ "advisor_seconds": {
+  "R95": 2366.211674451828,
+  "R50": 0.0008256435394287109
+ },
+ "timings_measured": 136
+}

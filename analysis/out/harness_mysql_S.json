@@ -1,0 +1,630 @@
+{
+ "size": {
+  "customers(customer_state)": 6619136,
+  "customers(customer_unique_id)": 11010048,
+  "order_items(product_id)": 13107200,
+  "order_items(seller_id)": 13123584,
+  "order_items(seller_id, shipping_limit_date)": 13156352,
+  "order_items(shipping_limit_date)": 9863168,
+  "order_payments(payment_installments)": 7864320,
+  "order_payments(payment_type)": 8962048,
+  "order_payments(payment_type, payment_installments)": 10010624,
+  "order_reviews(review_creation_date)": 5783552,
+  "order_reviews(review_score)": 7471104,
+  "order_reviews(review_score, review_creation_date)": 7585792,
+  "orders(customer_id)": 12025856,
+  "orders(customer_id, order_purchase_timestamp)": 11993088,
+  "orders(order_purchase_timestamp)": 7782400,
+  "orders(order_status)": 8880128,
+  "orders(order_status, order_purchase_timestamp)": 8830976,
+  "products(product_category_name)": 2637824
+ },
+ "dc": {
+  "customers(customer_state)": {
+   "W1": 1.0706484195237098,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "customers(customer_unique_id)": {
+   "W1": 2.2358373640791367,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_items(product_id)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_items(seller_id)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_items(seller_id, shipping_limit_date)": {
+   "W1": 1.7771894737195817,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_items(shipping_limit_date)": {
+   "W1": 0.12693421143156147,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_payments(payment_installments)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_payments(payment_type)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_payments(payment_type, payment_installments)": {
+   "W1": 0.07822789607177416,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "order_reviews(review_creation_date)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.13509421229460528
+  },
+  "order_reviews(review_score)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.043297367856690805
+  },
+  "order_reviews(review_score, review_creation_date)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.15705473733281616
+  },
+  "orders(customer_id)": {
+   "W1": 0.9988815823913013,
+   "W2": 0.5702400004099073,
+   "W3": 0.0
+  },
+  "orders(customer_id, order_purchase_timestamp)": {
+   "W1": 0.3335452724346206,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "orders(order_purchase_timestamp)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  },
+  "orders(order_status)": {
+   "W1": 0.6678084254656973,
+   "W2": 0.5215489458733877,
+   "W3": 0.0
+  },
+  "orders(order_status, order_purchase_timestamp)": {
+   "W1": 0.0,
+   "W2": 0.9947963199872327,
+   "W3": 0.0
+  },
+  "products(product_category_name)": {
+   "W1": 0.0,
+   "W2": 0.0,
+   "W3": 0.0
+  }
+ },
+ "sources": {
+  "customers(customer_state)": [
+   "Q5"
+  ],
+  "customers(customer_unique_id)": [
+   "Q1"
+  ],
+  "order_items(product_id)": [
+   "Q7"
+  ],
+  "order_items(seller_id)": [
+   "Q3"
+  ],
+  "order_items(seller_id, shipping_limit_date)": [
+   "Q3"
+  ],
+  "order_items(shipping_limit_date)": [
+   "Q3"
+  ],
+  "order_payments(payment_installments)": [
+   "Q6"
+  ],
+  "order_payments(payment_type)": [
+   "Q6"
+  ],
+  "order_payments(payment_type, payment_installments)": [
+   "Q6"
+  ],
+  "order_reviews(review_creation_date)": [
+   "Q8"
+  ],
+  "order_reviews(review_score)": [
+   "Q8"
+  ],
+  "order_reviews(review_score, review_creation_date)": [
+   "Q8"
+  ],
+  "orders(customer_id)": [
+   "Q1",
+   "Q5"
+  ],
+  "orders(customer_id, order_purchase_timestamp)": [
+   "Q1"
+  ],
+  "orders(order_purchase_timestamp)": [
+   "Q1",
+   "Q2",
+   "Q4"
+  ],
+  "orders(order_status)": [
+   "Q2"
+  ],
+  "orders(order_status, order_purchase_timestamp)": [
+   "Q2"
+  ],
+  "products(product_category_name)": [
+   "Q7"
+  ]
+ },
+ "timings": [
+  [
+   "Q1",
+   [],
+   49.33217777094493
+  ],
+  [
+   "Q1",
+   [
+    "customers(customer_state)"
+   ],
+   51.09461112361815
+  ],
+  [
+   "Q5",
+   [],
+   53.729011120999026
+  ],
+  [
+   "Q5",
+   [
+    "customers(customer_state)"
+   ],
+   54.940899989257254
+  ],
+  [
+   "Q1",
+   [
+    "customers(customer_unique_id)"
+   ],
+   32.39242222884463
+  ],
+  [
+   "Q5",
+   [
+    "customers(customer_unique_id)"
+   ],
+   53.85542222453902
+  ],
+  [
+   "Q3",
+   [],
+   29.30385554726753
+  ],
+  [
+   "Q3",
+   [
+    "order_items(product_id)"
+   ],
+   27.268822253164316
+  ],
+  [
+   "Q7",
+   [],
+   346.91417779928696
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)"
+   ],
+   15.926499993333387
+  ],
+  [
+   "Q3",
+   [
+    "order_items(seller_id)"
+   ],
+   3.7339444323960276
+  ],
+  [
+   "Q7",
+   [
+    "order_items(seller_id)"
+   ],
+   326.4894000021741
+  ],
+  [
+   "Q3",
+   [
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   1.4382222305155463
+  ],
+  [
+   "Q7",
+   [
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   306.0408777738404
+  ],
+  [
+   "Q3",
+   [
+    "order_items(shipping_limit_date)"
+   ],
+   45.33575556706637
+  ],
+  [
+   "Q7",
+   [
+    "order_items(shipping_limit_date)"
+   ],
+   367.33151109526966
+  ],
+  [
+   "Q6",
+   [],
+   80.7931333159407
+  ],
+  [
+   "Q6",
+   [
+    "order_payments(payment_installments)"
+   ],
+   88.23140000458807
+  ],
+  [
+   "Q6",
+   [
+    "order_payments(payment_type)"
+   ],
+   149.58624442159714
+  ],
+  [
+   "Q6",
+   [
+    "order_payments(payment_type, payment_installments)"
+   ],
+   119.34431111957464
+  ],
+  [
+   "Q8",
+   [],
+   27.27374444819159
+  ],
+  [
+   "Q8",
+   [
+    "order_reviews(review_creation_date)"
+   ],
+   27.041455588510466
+  ],
+  [
+   "Q8",
+   [
+    "order_reviews(review_score)"
+   ],
+   29.840355532036888
+  ],
+  [
+   "Q8",
+   [
+    "order_reviews(review_score, review_creation_date)"
+   ],
+   7.759788875571555
+  ],
+  [
+   "Q1",
+   [
+    "orders(customer_id)"
+   ],
+   25.141833324192298
+  ],
+  [
+   "Q2",
+   [],
+   39.05075551786771
+  ],
+  [
+   "Q2",
+   [
+    "orders(customer_id)"
+   ],
+   34.243999993325104
+  ],
+  [
+   "Q4",
+   [],
+   73.04647778316091
+  ],
+  [
+   "Q4",
+   [
+    "orders(customer_id)"
+   ],
+   87.73083334219538
+  ],
+  [
+   "Q5",
+   [
+    "orders(customer_id)"
+   ],
+   137.7364555373788
+  ],
+  [
+   "Q1",
+   [
+    "orders(customer_id, order_purchase_timestamp)"
+   ],
+   24.101577789729667
+  ],
+  [
+   "Q2",
+   [
+    "orders(customer_id, order_purchase_timestamp)"
+   ],
+   32.849900010559296
+  ],
+  [
+   "Q4",
+   [
+    "orders(customer_id, order_purchase_timestamp)"
+   ],
+   79.79885556010737
+  ],
+  [
+   "Q5",
+   [
+    "orders(customer_id, order_purchase_timestamp)"
+   ],
+   133.4834444698774
+  ],
+  [
+   "Q1",
+   [
+    "orders(order_purchase_timestamp)"
+   ],
+   48.70856667144431
+  ],
+  [
+   "Q2",
+   [
+    "orders(order_purchase_timestamp)"
+   ],
+   27.23919999940942
+  ],
+  [
+   "Q4",
+   [
+    "orders(order_purchase_timestamp)"
+   ],
+   57.359277814005814
+  ],
+  [
+   "Q5",
+   [
+    "orders(order_purchase_timestamp)"
+   ],
+   50.79571108540727
+  ],
+  [
+   "Q1",
+   [
+    "orders(order_status)"
+   ],
+   48.58175559072859
+  ],
+  [
+   "Q2",
+   [
+    "orders(order_status)"
+   ],
+   246.85539999821535
+  ],
+  [
+   "Q4",
+   [
+    "orders(order_status)"
+   ],
+   69.76372222157403
+  ],
+  [
+   "Q5",
+   [
+    "orders(order_status)"
+   ],
+   58.389166654605006
+  ],
+  [
+   "Q1",
+   [
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   47.583377764870725
+  ],
+  [
+   "Q2",
+   [
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   32.90814447164949
+  ],
+  [
+   "Q4",
+   [
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   71.53181112112685
+  ],
+  [
+   "Q5",
+   [
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   58.23874443821195
+  ],
+  [
+   "Q7",
+   [
+    "products(product_category_name)"
+   ],
+   330.7239444305499
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "products(product_category_name)"
+   ],
+   7.750044473343426
+  ],
+  [
+   "Q3",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)"
+   ],
+   2.1649222148375378
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)"
+   ],
+   15.98648888628102
+  ],
+  [
+   "Q3",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   1.2701555776099365
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   16.055722216454644
+  ],
+  [
+   "Q1",
+   [
+    "customers(customer_unique_id)",
+    "orders(order_purchase_timestamp)"
+   ],
+   39.744922218637335
+  ],
+  [
+   "Q5",
+   [
+    "customers(customer_unique_id)",
+    "orders(order_purchase_timestamp)"
+   ],
+   55.26134444193708
+  ],
+  [
+   "Q1",
+   [
+    "orders(order_purchase_timestamp)",
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   58.59420002282908
+  ],
+  [
+   "Q2",
+   [
+    "orders(order_purchase_timestamp)",
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   25.919222221192385
+  ],
+  [
+   "Q4",
+   [
+    "orders(order_purchase_timestamp)",
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   62.81770001320789
+  ],
+  [
+   "Q5",
+   [
+    "orders(order_purchase_timestamp)",
+    "orders(order_status, order_purchase_timestamp)"
+   ],
+   61.99822221727421
+  ],
+  [
+   "Q3",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)",
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   1.0962555469531152
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)",
+    "order_items(seller_id, shipping_limit_date)"
+   ],
+   15.29894445815848
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id, shipping_limit_date)",
+    "products(product_category_name)"
+   ],
+   8.686155559391612
+  ],
+  [
+   "Q8",
+   [
+    "order_reviews(review_creation_date)",
+    "order_reviews(review_score, review_creation_date)"
+   ],
+   10.813266672711405
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)",
+    "order_items(seller_id, shipping_limit_date)",
+    "products(product_category_name)"
+   ],
+   8.718688894684115
+  ],
+  [
+   "Q7",
+   [
+    "order_items(product_id)",
+    "order_items(seller_id)",
+    "products(product_category_name)"
+   ],
+   7.757955541213353
+  ]
+ ]
+}

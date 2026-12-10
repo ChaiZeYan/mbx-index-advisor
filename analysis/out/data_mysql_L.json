@@ -1,0 +1,17 @@
+{
+ "engine": "mysql",
+ "scale": "L",
+ "version": "8.4.13",
+ "counts": {
+  "customers": 994410,
+  "orders": 994410,
+  "order_items": 1126500,
+  "order_payments": 1038860,
+  "order_reviews": 986730,
+  "products": 329510,
+  "sellers": 30950,
+  "geolocation": 1000163,
+  "product_category_name_translation": 71
+ },
+ "data_bytes": 1148387328
+}

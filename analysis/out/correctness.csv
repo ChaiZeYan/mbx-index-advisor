@@ -1,0 +1,13 @@
+engine,scale,mix,reads_checked,mismatches
+mysql,S,R95,1897,0
+mongodb,S,R95,1897,0
+both,S,R95,1897,0
+mysql,S,R50,1019,0
+mongodb,S,R50,1019,0
+both,S,R50,1019,0
+mysql,L,R95,280,0
+mongodb,L,R95,280,0
+both,L,R95,280,0
+mysql,L,R50,159,0
+mongodb,L,R50,159,0
+both,L,R50,159,0

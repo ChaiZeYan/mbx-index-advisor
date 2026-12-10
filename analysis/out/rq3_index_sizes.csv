@@ -1,0 +1,16 @@
+logical_index,mysql_index,mongodb_index,mysql_mb,mongodb_mb,ratio
+category,products(product_category_name),orders(items.category),2.52,0.92,2.73
+customer,customers(customer_unique_id),orders(customer.unique_id),10.5,5.85,1.79
+customer state,customers(customer_state),orders(customer.state),6.31,0.71,8.83
+instalments,order_payments(payment_installments),orders(payments.installments),7.5,0.59,12.72
+payment type,order_payments(payment_type),orders(payments.type),8.55,0.52,16.45
+payment type + instalments,"order_payments(payment_type, payment_installments)","orders(payments.type, payments.installments)",9.55,0.69,13.81
+purchase date,orders(order_purchase_timestamp),orders(purchase_ts),7.42,2.07,3.58
+review date,order_reviews(review_creation_date),orders(review.creation_date),5.52,1.06,5.21
+review score,order_reviews(review_score),orders(review.score),7.12,0.88,8.14
+review score + review date,"order_reviews(review_score, review_creation_date)","orders(review.score, review.creation_date)",7.23,2.16,3.36
+seller,order_items(seller_id),orders(items.seller_id),12.52,1.32,9.51
+seller + shipping deadline,"order_items(seller_id, shipping_limit_date)","orders(items.seller_id, items.shipping_limit_date)",12.55,2.49,5.04
+shipping deadline,order_items(shipping_limit_date),orders(items.shipping_limit_date),9.41,2.09,4.49
+status,orders(order_status),orders(status),8.47,0.92,9.23
+status + purchase date,"orders(order_status, order_purchase_timestamp)","orders(status, purchase_ts)",8.42,2.11,3.99

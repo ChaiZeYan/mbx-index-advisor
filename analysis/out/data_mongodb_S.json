@@ -1,0 +1,12 @@
+{
+ "engine": "mongodb",
+ "scale": "S",
+ "version": "8.0.12",
+ "counts": {
+  "orders": 99441,
+  "customers": 99441,
+  "products": 32951,
+  "sellers": 3095
+ },
+ "data_bytes": 80715776
+}

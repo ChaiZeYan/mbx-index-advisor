@@ -1,0 +1,7 @@
+data/
+logs/
+analysis/quick/
+__pycache__/
+*.pyc
+.env
+secrets.json
