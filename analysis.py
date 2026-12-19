@@ -205,7 +205,7 @@ def figures():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.family": "serif", "font.size": 8, "figure.dpi": 300})
+    plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 8, "axes.titlesize": 8, "legend.fontsize": 8, "figure.dpi": 600})
     col = {"C2": "#ff7f0e", "C3": "#d62728", "A1": "#9467bd", "A3": "#8c564b", "C0": "#1f77b4", "C1": "#2ca02c"}
     rq1 = list(csv.DictReader(open(O("rq1_total_time.csv"))))
     # time vs budget, one figure per scale: 2 rows (engines) x 2 columns (mixes); budgets as equally spaced categories
@@ -223,25 +223,26 @@ def figures():
                 for fam in ("C2", "C3", "A1"):
                     pts = sorted((int(r["budget_pct"]), float(r["time_s_median"])) for r in rr if r["config"].startswith(fam + "@"))
                     if pts:
-                        ax.plot([BUD.index(p[0]) for p in pts], [p[1] for p in pts], marker="o", ms=3, color=col[fam],
+                        ax.plot([BUD.index(p[0]) for p in pts], [p[1] for p in pts], marker="o", ms=3 if fam != "A1" else 4.5, color=col[fam],
+                                mfc=col[fam] if fam != "A1" else "none",
                                 label=names[fam], lw=1.2 if fam != "A1" else 0.8, ls="-" if fam != "A1" else ":")
                 ax.set_xticks(range(len(BUD)), [str(b) for b in BUD])
-                ax.set_title("%s, %s" % (en, mix), fontsize=7)
+                ax.set_title("%s, %s" % (en, mix))
                 if j == 0:
                     ax.set_ylabel("Total time (s)")
                 if i == 1:
                     ax.set_xlabel("Budget (% of data size)")
                 ax.set_ylim(bottom=0)
         h, l = axs[0][0].get_legend_handles_labels()
-        fig.legend(h, l, loc="upper center", ncol=3, frameon=False, fontsize=5.5)
-        fig.tight_layout(rect=(0, 0, 1, 0.92))
+        fig.legend(h, l, loc="upper center", ncol=3, frameon=False, handlelength=1.6, columnspacing=0.9, handletextpad=0.4)
+        fig.tight_layout(rect=(0, 0, 1, 0.91))
         fig.savefig(O("time_vs_budget_%s.png" % scale))
         plt.close(fig)
 
     # write latency: C3 vs A1 median per write type under R50 at 50% budget and R95 at 50%
     rq2 = list(csv.DictReader(open(O("rq2_write_latency.csv"))))
     if rq2:
-        fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.9), sharey=False)
+        fig, axs = plt.subplots(1, 2, figsize=(3.4, 2.1), sharey=False)
         for ax, (eng, en) in zip(axs, ENG):
             xs, labels = [], []
             k = 0
@@ -252,13 +253,16 @@ def figures():
                              and r["config"] == cfg and r["budget_pct"] == str(BUD[-1])]
                         if v:
                             ax.bar(k + off, v[0], 0.38, color=col[cfg], label=cfg if k == 0 else None)
-                    labels.append("%s\n%s" % (w, mix))
+                    labels.append(w)
                     k += 1
-            ax.set_xticks(range(k), labels, fontsize=5)
-            ax.set_title(en, fontsize=7)
-            ax.set_ylabel("Median write (ms)", fontsize=6)
+            ax.set_xticks(range(k), labels)
+            for g, mix in enumerate(MIXES):      # mix name under its three write types
+                ax.text(g * len(W.WRITES) + (len(W.WRITES) - 1) / 2, -0.19, mix, ha="center", va="top",
+                        transform=ax.get_xaxis_transform())
+            ax.set_title(en)
+            ax.set_ylabel("Median write (ms)")
         h, _ = axs[0].get_legend_handles_labels()
-        fig.legend(h, ["C3 (MBX)", "A1 (λ=0)"], loc="upper center", ncol=2, frameon=False, fontsize=6)
+        fig.legend(h, ["C3 (MBX)", "A1 (λ=0)"], loc="upper center", ncol=2, frameon=False)
         fig.tight_layout(rect=(0, 0, 1, 0.88))
         fig.savefig(O("write_latency.png"))
         plt.close(fig)
@@ -266,20 +270,20 @@ def figures():
     # index sizes MySQL vs MongoDB
     rq3 = list(csv.DictReader(open(O("rq3_index_sizes.csv"))))
     if rq3:
-        fig, ax = plt.subplots(figsize=(3.4, 2.4))
+        fig, ax = plt.subplots(figsize=(3.4, 2.9))
         y = np.arange(len(rq3))
         ax.barh(y - 0.2, [float(r["mysql_mb"]) for r in rq3], 0.38, label="MySQL", color="#1f77b4")
         ax.barh(y + 0.2, [float(r["mongodb_mb"]) for r in rq3], 0.38, label="MongoDB", color="#ff7f0e")
-        ax.set_yticks(y, [r["logical_index"] for r in rq3], fontsize=5.5)
+        ax.set_yticks(y, [r["logical_index"] for r in rq3])
         ax.invert_yaxis()
         ax.set_xlabel("Index size on disk (MB), scale S")
-        ax.legend(frameon=False, fontsize=6)
+        ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2)
         fig.tight_layout()
         fig.savefig(O("index_size_compare.png"))
         plt.close(fig)
 
     # S vs L candidate scores
-    fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.8))
+    fig, axs = plt.subplots(1, 2, figsize=(3.4, 1.9))
     for ax, (eng, en) in zip(axs, ENG):
         aS, aL = jload("advice_%s_S.json" % eng), jload("advice_%s_L.json" % eng)
         if aS and aL:
@@ -289,9 +293,9 @@ def figures():
             rs, rl = rankdata([-s[k] for k in keys]), rankdata([-l[k] for k in keys])
             ax.scatter(rs, rl, s=8, color="#d62728")
             ax.plot([1, len(keys)], [1, len(keys)], color="grey", lw=0.6, ls="--")
-            ax.set_xlabel("Rank on S (1 = best)", fontsize=6)
-            ax.set_ylabel("Rank on L (1 = best)", fontsize=6)
-            ax.set_title(en + " (R95)", fontsize=7)
+            ax.set_xlabel("Rank on S (1 = best)")
+            ax.set_ylabel("Rank on L (1 = best)")
+            ax.set_title(en + " (R95)")
     fig.tight_layout()
     fig.savefig(O("rank_S_vs_L.png"))
     plt.close(fig)
