@@ -30,9 +30,11 @@ highest net benefit per byte within a storage budget.
 | `q1_plan_check.py` | Shows the Q1 plan with no index, an invisible index and a visible index (Section IV of the paper). |
 | `screenshots/` | Screenshots of the runs described under "Evidence of execution". |
 | `analysis/out/` | The results used in the paper: per-operation logs, per-run totals, chosen index sets, tables and figures. |
+| `dataset/` | The Olist dataset as zip files, with its licence and `unpack.py`, which restores the nine CSV files. |
 
-The Olist data is **not** included. Download it from Kaggle
-("Brazilian E-Commerce Public Dataset by Olist", CC BY-NC-SA 4.0) and unzip the CSV files into `data/olist/`.
+The data is the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce),
+shared here unchanged under its licence, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), for
+non-commercial use. Run `python dataset/unpack.py` once to unpack it into `data/olist/`.
 
 ## Environment used in the paper
 
@@ -48,13 +50,14 @@ Set the connection details as environment variables (never commit passwords):
 $env:MBX_MYSQL_USER = "root"
 $env:MBX_MYSQL_PASSWORD = "<your MySQL password>"
 $env:MBX_MONGO_URI = "mongodb://<user>:<password>@127.0.0.1:27017/?authSource=admin"
-$env:MBX_DATA_DIR = "C:\path\to\data\olist"
+$env:MBX_DATA_DIR = "C:\path\to\data\olist"   # only if the data is not in data/olist/
 ```
 
 Then, for each engine (`mysql`, `mongodb`), run scale S first and then scale L:
 
 ```powershell
 pip install -r requirements.txt
+python dataset/unpack.py                    # once: unpacks the data into data/olist/
 python runner.py load     --engine mysql --scale S
 python runner.py advise   --engine mysql --scale S
 python runner.py evaluate --engine mysql --scale S
