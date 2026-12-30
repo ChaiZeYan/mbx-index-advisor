@@ -12,6 +12,8 @@ highest net benefit per byte within a storage budget.
 
 | File | What it does |
 |---|---|
+| `notebooks/1_run_experiment.ipynb` | **Start here.** Runs the code live on both databases: data check, the 8 queries and 3 writes, the hidden-index effect on Q1, and MBX with its evaluation in quick mode. |
+| `notebooks/2_results_and_figures.ipynb` | Rebuilds the result tables (VII–XII) and Figs. 3–7 of the paper from the raw logs and checks 356 numbers in those tables against the paper. Needs no database. |
 | `config.py` | Settings: budgets, scales, runs, operations per run. Connection details come from environment variables. |
 | `olist.py` | Reads the Olist CSV files and makes the ten-times larger copy (scale L). |
 | `engines.py` | One adapter per engine: load data, create / hide / show / drop an index, measure its size, run and time the 8 reads and 3 writes. |
@@ -42,7 +44,20 @@ non-commercial use. Run `python dataset/unpack.py` once to unpack it into `data/
 - MySQL 8.4.13 (InnoDB buffer pool 4 GB) and MongoDB 8.0.12 (WiredTiger cache 4 GB), local servers bound to 127.0.0.1
 - Python 3.13 with the packages in `requirements.txt`
 
-## How to run
+## Run the notebooks
+
+The notebooks are saved with their outputs, so they can be read on GitHub without running anything.
+
+```powershell
+pip install -r requirements.txt notebook
+jupyter notebook notebooks
+```
+
+- **Results (no database needed):** open `2_results_and_figures.ipynb` and choose *Run > Run All Cells*. It takes about half a minute.
+- **Live run:** start MySQL and MongoDB, open `1_run_experiment.ipynb` and choose *Run > Run All Cells*. It asks for the two database logins
+  (or reads the environment variables below) and loads the data if needed. It takes about 30 minutes, mostly the MongoDB advisor. Quick mode uses few operations, so its times and chosen sets vary from run to run and differ from the paper's full run.
+
+## How to run the scripts
 
 Set the connection details as environment variables (never commit passwords):
 

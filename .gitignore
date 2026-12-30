@@ -1,6 +1,9 @@
 data/
 logs/
 analysis/quick/
+analysis/notebook_run/
+analysis/full_rerun/
+.ipynb_checkpoints/
 __pycache__/
 *.pyc
 .env
