@@ -21,7 +21,7 @@ highest net benefit per byte within a storage budget.
 | `advisor.py` | Candidate generation, the measurement harness, the MBX greedy selector and the estimate-based C2 baseline. |
 | `runner.py` | Runs the `load`, `advise` and `evaluate` steps; can resume after an interruption. |
 | `stats.py` | Wilcoxon signed-rank test, Spearman correlation and IQR (NumPy only). |
-| `analysis.py` | Builds every table (CSV) and figure in the paper from the run logs. |
+| `analysis.py` | Builds the result tables (CSV) and Figs. 3–7 of the paper from the run logs. |
 | `diagrams.py` | Draws Fig. 1 (architecture) and Fig. 2 (workflow). |
 | `scripts/mysql_schema.sql` | The MySQL tables (same DDL as `engines.py`). |
 | `scripts/mysql_workload.sql` | MySQL: the 8 queries and 3 writes with sample values, plus an invisible-index demo. Changes nothing permanently. |
@@ -110,7 +110,7 @@ window running each command against the loaded databases. Long outputs are split
 | `04_q1_plan_check_1.png` | Q1 takes about 400 ms with no index, but about 45 ms once the index exists, even while it is invisible, because its statistics change the join plan (Section IV of the paper). |
 | `05_advisor_quick_mysql_1.png` … `_2.png` | A live MBX run on MySQL in quick mode (`MBX_QUICK=1`): 18 candidates built hidden, their write cost and benefit measured, and the sets chosen. |
 | `06_advisor_quick_mongodb_1.png` … `_2.png` | The same live quick run on MongoDB. |
-| `07_analysis_1.png` | `analysis.py` rebuilding every table and figure from the run logs. Running it again reproduced the 24 result CSV files byte for byte. |
+| `07_analysis_1.png` | `analysis.py` rebuilding the result tables and Figs. 3–7 from the run logs. Running it again reproduced the 8 result CSV files byte for byte. |
 | `08_results_S_1.png` | Total workload time, index storage and change against C0 at scale S, both mixes (Tables VII and VIII). |
 | `09_results_L_1.png` | The same at scale L (Table IX). |
 | `10_results_sizes_ranks_correctness_1.png` | Index sizes of the same logical index in both engines, rank agreement between S and L (Table X), and the result check: 0 mismatches. |
@@ -123,5 +123,6 @@ their chosen sets are not the results of the paper, which come from the full run
 once on an idle database, so their sizes can differ a little from the sizes the harness measured during the
 experiment (`analysis/out/rq3_index_sizes.csv`).
 
-The figures of the paper are in [`analysis/figures/`](analysis/figures/) and the tables behind them in
+Figs. 1 and 2 of the paper are in [`analysis/figures/`](analysis/figures/), Figs. 3–7 are in
+[`analysis/out/`](analysis/out/), and Figs. 8 and 9 are cropped from [`screenshots/`](screenshots/). The tables are in
 [`analysis/out/`](analysis/out/). `show_results.py` prints the same numbers as Tables VII–X of the paper.
